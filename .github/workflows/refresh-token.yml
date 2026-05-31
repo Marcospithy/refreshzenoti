@@ -1,0 +1,27 @@
+name: Zenoti Token Refresh
+
+on:
+  schedule:
+    - cron: '0 10 * * *'  # 5 AM Colombia (UTC-5) todos los días
+  workflow_dispatch:        # Permite correrlo manualmente también
+
+jobs:
+  refresh-token:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run token refresh
+        env:
+          ZENOTI_PASSWORD: ${{ secrets.ZENOTI_PASSWORD }}
+        run: node index.js
